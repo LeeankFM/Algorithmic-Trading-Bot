@@ -25,6 +25,11 @@ tp1Input       = input.float(0.0, "Take Profit 1 (ejemplo)")
 tp2Input       = input.float(0.0, "Take Profit 2 (ejemplo)")
 riskPercentInp = input.float(1.0, "Risk % (ejemplo)")
 
+// Clave del webhook: la misma que WEBHOOK_TOKEN en el servidor.
+// TradingView no deja enviar cabeceras propias, por eso viaja dentro del JSON.
+// Escríbela en los ajustes del indicador; nunca la subas al repositorio.
+webhookToken   = input.string("", "Webhook token")
+
 // Trigger manual solo para pruebas
 triggerAlert = input.bool(false, "Disparar alerta JSON en esta barra")
 
@@ -33,6 +38,7 @@ triggerAlert = input.bool(false, "Disparar alerta JSON en esta barra")
 // =========================
 string jsonMsg =
      "{"
+     + "\"token\":\""     + webhookToken + "\","
      + "\"symbol\":\""    + mt5Symbol + "\","
      + "\"side\":\""      + sideInput + "\","
      + "\"entry\":"       + str.tostring(entryInput) + ","

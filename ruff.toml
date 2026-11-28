@@ -1,0 +1,11 @@
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "S105", "S106"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+
+[lint.isort]
+known-first-party = ["signal_bridge"]
